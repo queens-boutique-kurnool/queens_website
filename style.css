@@ -1,0 +1,47 @@
+:root {
+  --bg: #1c0a1f;
+  --silk: #5b0f4e;
+  --zari: #e0ab35;
+  --text: #fbeff7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 17px/1.6 Mukta, sans-serif; }
+h1, h2 { font-family: 'Rozha One', serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 24px; }
+
+/* Three tall portrait GIF panels behind the title */
+.hero { position: relative; min-height: 100vh; display: grid; place-items: center; text-align: center; }
+.panels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.panels div { background: var(--silk) center / cover no-repeat; border-radius: 200px 200px 0 0; }
+.hero::after { content: ""; position: absolute; inset: 0; background: rgba(28, 10, 31, .6); }
+.title { position: relative; z-index: 1; padding: 20px; }
+.title p { margin: 12px 0 24px; font-size: 1.15rem; }
+
+.btn {
+  display: inline-block; margin: 5px; padding: 11px 24px;
+  background: var(--zari); color: #240a20; border: 0; border-radius: 40px;
+  font: 600 1rem Mukta, sans-serif; text-decoration: none; cursor: pointer;
+}
+
+section { max-width: 1100px; margin: auto; padding: 60px 18px; text-align: center; }
+section p { margin-bottom: 14px; }
+
+/* Portrait photo frames */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.gallery button {
+  aspect-ratio: 3 / 4; overflow: hidden; padding: 6px; cursor: pointer;
+  background: var(--silk); border: 2px solid var(--zari); border-radius: 140px 140px 10px 10px;
+}
+.gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: transform .4s; }
+.gallery button:hover img { transform: scale(1.06); }
+.gallery p { grid-column: 1 / -1; }
+
+dialog { margin: auto; max-width: 95vw; background: var(--bg); border: 2px solid var(--zari); padding: 10px; text-align: center; }
+dialog img { max-width: 100%; max-height: 80vh; }
+dialog::backdrop { background: rgba(0, 0, 0, .85); }
+
+:focus-visible { outline: 3px solid #53e0d0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img { transition: none; } }
