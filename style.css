@@ -41,3 +41,53 @@ dialog img { max-width:100%; max-height:80vh; }
 dialog::backdrop { background:rgba(0,0,0,.85); }
 :focus-visible { outline:3px solid #53e0d0; outline-offset:2px; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* ===== Festive animation layer ===== */
+body { background-image:radial-gradient(rgba(224,171,53,.16) 1.5px, transparent 2px); background-size:28px 28px; overflow-x:hidden; }
+.hero { overflow:hidden; }
+.panels div { position:relative; overflow:hidden; animation:rise 1.2s backwards; }
+.panels div:nth-child(2) { animation-delay:.2s; }
+.panels div:nth-child(3) { animation-delay:.4s; }
+.panels div::before { content:""; position:absolute; inset:0; background:linear-gradient(115deg, transparent 30%, rgba(255,220,140,.35) 50%, transparent 70%); background-size:300% 100%; animation:sheen 5s linear infinite; }
+.panels div:nth-child(1) { background-color:#7a1250; }
+.panels div:nth-child(3) { background-color:#0d5f66; }
+.hero::after { background:radial-gradient(circle, rgba(28,10,31,.8) 25%, rgba(28,10,31,.3)); }
+.arch { position:absolute; z-index:1; inset:3% 4%; width:92%; height:94%; pointer-events:none; }
+.arch path { fill:none; stroke:var(--zari); stroke-linecap:round; }
+.arch .line { stroke-width:3; stroke-dasharray:1; animation:stitch 3.5s ease forwards; stroke-dashoffset:1; }
+.arch .beads { stroke-width:9; stroke-dasharray:0 18; animation:twinkle 2s 3s infinite alternate backwards; }
+h1, h2 { background:linear-gradient(100deg, #e0ab35 30%, #fff6cf 50%, #e0ab35 70%); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 4s linear infinite; padding-bottom:6px; }
+.title { z-index:2; max-width:80%; }
+
+.ribbon { overflow:hidden; white-space:nowrap; background:var(--silk); border-block:4px double var(--zari); color:var(--zari); font:1.4rem 'Rozha One', serif; padding:8px 0; }
+.ribbon span { display:inline-block; animation:run 25s linear infinite; }
+
+.petal { position:fixed; top:-20px; z-index:5; width:11px; height:15px; border-radius:80% 0 80% 0; background:#ffa51f; opacity:.7; pointer-events:none; animation:fall linear infinite; }
+.spark { position:fixed; z-index:20; pointer-events:none; color:#ffe08a; animation:burst .8s ease-out forwards; }
+
+.btn { transition:transform .2s, box-shadow .2s; }
+.btn:hover, .tabs button:hover { transform:translateY(-3px); box-shadow:0 0 20px rgba(224,171,53,.7); }
+.gallery article { opacity:0; transform:translateY(60px) rotate(-3deg); transition:opacity .7s, transform .7s; }
+.gallery article:nth-child(even) { transform:translateY(60px) rotate(3deg); }
+.gallery article.in { opacity:1; transform:none; }
+.gallery article button { border:4px solid transparent; background:linear-gradient(var(--silk),var(--silk)) padding-box, conic-gradient(from var(--turn), #e0ab35, #fff6cf, #ff4f9a, #53e0d0, #e0ab35) border-box; animation:spin 6s linear infinite; transition:transform .3s; }
+.gallery article button:hover { transform:translateY(-8px) scale(1.03); }
+.gallery img { transition:transform .6s; }
+.gallery button:hover img { transform:scale(1.1); }
+dialog[open] { animation:rise .4s; }
+
+@property --turn { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+@keyframes spin { to { --turn:360deg; } }
+@keyframes sheen { from { background-position:150% 0; } to { background-position:-100% 0; } }
+@keyframes stitch { to { stroke-dashoffset:0; } }
+@keyframes twinkle { from { opacity:.3; } to { opacity:1; } }
+@keyframes rise { from { opacity:0; transform:translateY(60px); } }
+@keyframes run { to { transform:translateX(-50%); } }
+@keyframes fall { to { transform:translate(70px, 105vh) rotate(600deg); } }
+@keyframes burst { to { opacity:0; transform:translate(var(--x), var(--y)) scale(.3) rotate(180deg); } }
+
+@media (prefers-reduced-motion:reduce) {
+  *, *::before { animation:none !important; transition:none !important; }
+  .arch .line { stroke-dashoffset:0; }
+  .petal, .spark { display:none; }
+}
