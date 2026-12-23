@@ -91,3 +91,12 @@ dialog[open] { animation:rise .4s; }
   .arch .line { stroke-dashoffset:0; }
   .petal, .spark { display:none; }
 }
+
+/* ===== Refined hero ===== */
+.panels div:nth-child(n) { background-color:#3a0d33; border:1px solid rgba(224,171,53,.55); }
+.panels { padding:14px 14px 0; gap:14px; }
+.mandala { position:absolute; top:50%; left:50%; translate:-50% -50%; z-index:1; width:min(96vw, 92vh); aspect-ratio:1; fill:none; stroke:var(--zari); stroke-width:1.2; opacity:.45; pointer-events:none; }
+.mandala > g { animation:turn 90s linear infinite; }
+.mandala > g.back { animation-direction:reverse; }
+.hero h1 { font-size:clamp(2.3rem, 6vw, 4.2rem); text-shadow:none; filter:drop-shadow(0 3px 12px #1c0a1f); }
+@keyframes turn { to { transform:rotate(360deg); } }
