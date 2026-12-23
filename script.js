@@ -93,25 +93,17 @@ load();
 
 // ===== Festive animation layer =====
 const hero = document.querySelector('.hero');
-const arch = 'M20 590V230Q20 180 60 165Q55 105 120 100Q140 40 200 15Q260 40 280 100Q345 105 340 165Q380 180 380 230V590';
+// Slowly turning embroidery mandala behind the shop name
+const ring = (n, shape) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${i * 360 / n})">${shape}</g>`).join('');
 hero.insertAdjacentHTML('beforeend',
-  `<svg class="arch" viewBox="0 0 400 600" preserveAspectRatio="none" aria-hidden="true">
-     <path class="line" pathLength="1" d="${arch}"/><path class="beads" d="${arch}"/>
+  `<svg class="mandala" viewBox="-200 -200 400 400" aria-hidden="true">
+     <g>${ring(48, '<circle cy="-190" r="2.5"/>')}${ring(24, '<path d="M0-150C16-163 12-177 0-185C-12-177-16-163 0-150Z"/>')}<circle r="146"/></g>
+     <g class="back">${ring(16, '<path d="M0-105C24-118 18-134 0-143C-18-134-24-118 0-105Z"/><circle cy="-122" r="3"/>')}<circle r="101"/></g>
    </svg>`);
 
 const words = 'Maggam work ✿ Bridal blouses ✿ Zardosi shine ✿ Custom stitching ✿ '.repeat(4);
 hero.insertAdjacentHTML('afterend',
   `<div class="ribbon" aria-hidden="true"><span>${words}</span><span>${words}</span></div>`);
-
-// Falling marigold petals
-for (let i = 0; i < 16; i++) {
-  const petal = document.createElement('i');
-  petal.className = 'petal';
-  petal.style.left = Math.random() * 95 + 'vw';
-  petal.style.animationDuration = 7 + Math.random() * 8 + 's';
-  petal.style.animationDelay = -Math.random() * 10 + 's';
-  document.body.append(petal);
-}
 
 // Gold sparkles wherever the visitor taps
 document.addEventListener('pointerdown', e => {
