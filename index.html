@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header class="hero">
   <div class="panels" aria-hidden="true">
     <div style="background-image:url('images/gif1.gif')"></div>
@@ -19,20 +18,40 @@
   <div class="title">
     <h1>Queen’s Designer Boutique</h1>
     <p>Maggam work and bridal blouses, stitched by hand in Kurnool.</p>
-    <a class="btn" href="#bridal">See bridal blouses</a>
+    <a class="btn" href="#designs">See our designs</a>
     <a class="btn" href="https://wa.me/919963629691" target="_blank" rel="noopener">WhatsApp us</a>
   </div>
 </header>
-
 <main>
-  <section id="bridal">
-    <h2>Bridal blouses</h2>
-    <div class="gallery" data-folder="images/bridal"></div>
-  </section>
+  <section id="designs">
+    <h2>Our designs</h2>
+    <p>Like a design? Send it to us on WhatsApp. The price depends on your measurements, so the owner will confirm it.</p>
 
-  <section id="maggam">
-    <h2>Maggam work</h2>
-    <div class="gallery" data-folder="images/maggam"></div>
+    <div class="tabs" aria-label="Show one kind of work">
+      <button data-tab="all">All</button>
+      <button data-tab="light">Light work</button>
+      <button data-tab="medium">Medium work</button>
+      <button data-tab="heavy">Heavy work</button>
+    </div>
+
+    <details class="filter">
+      <summary>Filter</summary>
+      <fieldset>
+        <legend>Type</legend>
+        <label><input type="checkbox" name="type" value="bridal"> Bridal blouses</label>
+        <label><input type="checkbox" name="type" value="maggam"> Maggam work</label>
+      </fieldset>
+      <fieldset>
+        <legend>Work</legend>
+        <label><input type="checkbox" name="level" value="light"> Light</label>
+        <label><input type="checkbox" name="level" value="medium"> Medium</label>
+        <label><input type="checkbox" name="level" value="heavy"> Heavy</label>
+      </fieldset>
+      <button class="btn" id="clear">Clear filter</button>
+    </details>
+
+    <p id="status" aria-live="polite">Loading designs…</p>
+    <div class="gallery" id="gallery"></div>
   </section>
 
   <section id="visit">
@@ -45,10 +64,9 @@
 </main>
 
 <dialog id="viewer">
-  <img alt="Enlarged view of the work">
+  <img alt="Enlarged view of the design">
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
-
 <script src="script.js"></script>
 </body>
 </html>
